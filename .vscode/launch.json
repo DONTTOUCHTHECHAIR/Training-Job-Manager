@@ -31,7 +31,7 @@
             "cwd": "${workspaceFolder}/backend",
             "env": {},
             "console": "integratedTerminal",
-            "python": "${workspaceFolder}/backend/.venv/bin/python" // Adjust path for Windows
+            "python": "${workspaceFolder}/backend/.venv/bin/python"
         }
     ]
 }

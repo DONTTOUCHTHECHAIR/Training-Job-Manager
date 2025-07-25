@@ -1,0 +1,26 @@
+{
+  "name": "PathOn Dev",
+  "build": {
+    "dockerfile": "Dockerfile",
+    "context": ".."
+  },
+  "workspaceFolder": "/workspace",
+  "mounts": [
+    "source=${localWorkspaceFolder},target=/workspace,type=bind,consistency=cached"
+  ],
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-python.python",
+        "ms-python.vscode-pylance"
+      ],
+      "settings": {
+        "python.pythonPath": "/workspace/backend/.venv/bin/python",
+        "python.analysis.extraPaths": [
+          "/workspace/backend/app"
+        ]
+      }
+    }
+  },
+  "postCreateCommand": "pip install --no-cache-dir -r backend/requirements.txt"
+}
