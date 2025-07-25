@@ -17,7 +17,8 @@
       "settings": {
         "python.pythonPath": "/workspace/backend/.venv/bin/python",
         "python.analysis.extraPaths": [
-          "/workspace/backend/app"
+          "/workspace/backend/app",
+          "./backend/app"
         ]
       }
     }
