@@ -1,6 +1,6 @@
 fastapi
 httpx
-uvicorn[standard
+uvicorn[standard]
 httpx
 pydantic
 boto3
