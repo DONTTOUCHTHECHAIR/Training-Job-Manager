@@ -1,10 +1,18 @@
-#This Dockerfile is used for development only. DO NOT use during prod.
+# This Dockerfile is used for development only. DO NOT use during prod.
 
 FROM python:3.11-slim
 
 WORKDIR /backend
 
-RUN apt-get update && apt-get install -y git
+RUN apt-get update && apt-get install -y \
+    git \
+    curl \
+    unzip \
+    docker.io && \
+    curl "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o "awscliv2.zip" && \
+    unzip awscliv2.zip && \
+    ./aws/install && \
+    rm -rf awscliv2.zip aws
 
 COPY backend/requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
