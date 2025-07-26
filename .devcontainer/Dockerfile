@@ -4,11 +4,15 @@ FROM python:3.11-slim
 
 WORKDIR /backend
 
+# Install dependencies including Node.js
 RUN apt-get update && apt-get install -y \
     git \
     curl \
     unzip \
-    docker.io && \
+    docker.io \
+    gnupg && \
+    curl -fsSL https://deb.nodesource.com/setup_18.x | bash - && \
+    apt-get install -y nodejs && \
     curl "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o "awscliv2.zip" && \
     unzip awscliv2.zip && \
     ./aws/install && \

@@ -33,6 +33,7 @@ def train_model(payload):
     last_update = 0
     for i in range(1, 101):
         time.sleep(1) #temporary simulation of training
+        
         # Limit update frequency to at most once every 5 seconds
         now = time.time()
         if now - last_update >= 5 or i == 100:
