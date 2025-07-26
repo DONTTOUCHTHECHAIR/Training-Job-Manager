@@ -5,11 +5,18 @@ import { Card } from '@/components/ui/card'
 
 const backendUrl = process.env.NEXT_PUBLIC_BACKEND_URL
 
+type Job = {
+  id: string | number
+  name: string
+  status: string
+  created_at: string
+}
+
 export default function DashboardPage() {
-  const [jobs, setJobs] = useState([])
+  const [jobs, setJobs] = useState<Job[]>([])
 
   useEffect(() => {
-    axios.get(`${backendUrl}/get_jobs`).then(res => setJobs(res.data))
+    axios.get(`${backendUrl}/get_jobs`).then(res => setJobs(res.data as Job[]))
   }, [])
 
   /*return (
