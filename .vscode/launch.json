@@ -32,6 +32,16 @@
             "env": {},
             "console": "integratedTerminal",
             "python": "/usr/local/bin/python"
+        },
+        {
+            "type": "node",
+            "request": "launch",
+            "name": "Run Next.js (npm run dev)",
+            "runtimeExecutable": "npm",
+            "runtimeArgs": ["run", "dev"],
+            "cwd": "${workspaceFolder}/frontend",
+            "console": "integratedTerminal",
+            "internalConsoleOptions": "neverOpen"
         }
     ]
 }
