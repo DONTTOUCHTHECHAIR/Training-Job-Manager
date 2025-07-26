@@ -1,4 +1,5 @@
 from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
 from app.poller import start_polling
 from supabase import create_client
 import json, boto3, uuid, os
@@ -8,6 +9,14 @@ import threading
 load_dotenv()
 
 app = FastAPI(title="Robot Training Job Manager API", version="1.0.0")
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:3006"],  # your frontend URL
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 sqs = boto3.client("sqs", region_name="us-east-2")
 QUEUE_URL = "https://sqs.us-east-2.amazonaws.com/515517371404/training-job-queue"

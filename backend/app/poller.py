@@ -1,4 +1,3 @@
-from fastapi import FastAPI, HTTPException
 from app.modal_functions import app, train_model
 from supabase import create_client
 import json, boto3, uuid, os
@@ -33,10 +32,11 @@ def poll_queue():
         print(msg)
         job_id = json.loads(msg["Body"])["id"]
 
-        res = supabase.table("job_status").select("*").eq("id", job_id).single().execute()
-        if not res.data:
+        res = supabase.table("job_status").select("*").eq("id", job_id).execute()
+        if not res.data or len(res.data) != 1:
             sqs.delete_message(QueueUrl=QUEUE_URL, ReceiptHandle=msg["ReceiptHandle"])
             continue
+
 
         running_jobs.add(job_id)
         run_job(job_id)
