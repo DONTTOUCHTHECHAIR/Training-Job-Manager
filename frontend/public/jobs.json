@@ -1,0 +1,10 @@
+[
+  {
+    "function": "train_model",
+    "label": "Train Model",
+    "params": {
+      "name": "Train approach policy network",
+      "episodes": 500
+    }
+  }
+]

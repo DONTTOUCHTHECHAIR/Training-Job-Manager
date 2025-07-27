@@ -1,0 +1,9 @@
+[
+  {
+    "function": "train_model",
+    "params": {
+      "id": "job-abc123",
+      "episodes": 1000
+    }
+  }
+]

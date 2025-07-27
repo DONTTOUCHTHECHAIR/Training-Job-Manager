@@ -1,0 +1,7 @@
+{
+    "python.analysis.extraPaths": [
+        "/workspace/backend/app",
+        "./backend/app",
+        "./backend"
+    ]
+}
