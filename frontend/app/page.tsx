@@ -21,7 +21,7 @@ export default function DashboardPage() {
 
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 gap-4 p-4">
-      {jobs.map((job: any) => (
+      {jobs.map((job: Job) => (
         <Card key={job.id} className="p-4">
           <h3 className="text-lg font-bold">{job.name}</h3>
           <p>Status: {job.status}</p>
