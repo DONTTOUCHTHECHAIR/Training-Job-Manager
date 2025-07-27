@@ -19,7 +19,7 @@ export default function DashboardPage() {
     axios.get(`${backendUrl}/get_jobs`).then(res => setJobs(res.data as Job[]))
   }, [])
 
-  /*return (
+  return (
     <div className="grid grid-cols-1 md:grid-cols-2 gap-4 p-4">
       {jobs.map((job: any) => (
         <Card key={job.id} className="p-4">
@@ -29,6 +29,5 @@ export default function DashboardPage() {
         </Card>
       ))}
     </div>
-  )*/
- return
+  )
 }
