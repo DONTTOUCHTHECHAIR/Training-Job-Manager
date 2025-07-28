@@ -20,3 +20,5 @@ This is a full-stack application which is made to manage AI/ML training jobs and
 ### Database:
 - Supabase stores job metadate and status updates
 - Supabase also stores the AI models after they are done being trained
+
+View the docs here(https://github.com/DONTTOUCHTHECHAIR/Training-Job-Manager/wiki)
