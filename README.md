@@ -1,1 +1,22 @@
 # Training Job Manager
+
+## Overview
+This is a full-stack application which is made to manage AI/ML training jobs and make it easy to do. It supports job submission, queuing, execution, and status tracking. 
+
+## Architecture
+### Frontend:
+- Built with Next.js, shadcn, and Tailwind
+- Features a dashboard and a job submission page
+- Clerk sign in works but there's no authentication on the backend
+### Backend:
+- FastAPI server hosted on AWS ECS (Fargate)
+- Provides REST API endpoints for job submission, status retrieval, and deletion.
+### Queue:
+- AWS SQS is used. Jobs are irst queued when clients send a job submission request
+- Jobs exit the queue only upon being completed or failing
+### Training Service:
+- Modal is used for serverless job execution right now
+- Each job can be set to be processed anywhere (Modal, local machine, etc)
+### Database:
+- Supabase stores job metadate and status updates
+- Supabase also stores the AI models after they are done being trained
