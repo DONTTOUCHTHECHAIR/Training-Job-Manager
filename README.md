@@ -1,7 +1,7 @@
 # Training Job Manager
 
 ## Overview
-This is a full-stack application which is made to manage AI/ML training jobs and make it easy to do. It supports job submission, queuing, execution, and status tracking. The example frontend is available at [training-job-manager.jamescarnegie.dev)](training-job-manager.jamescarnegie.dev)
+This is a full-stack application which is made to manage AI/ML training jobs and make it easy to do. It supports job submission, queuing, execution, and status tracking. The example frontend is available at [training-job-manager.jamescarnegie.dev](training-job-manager.jamescarnegie.dev)
  but the backend is unavailable as it uses my AWS credits. This was created as an interview project in three days. Looking back on this, I should have added tests, improved the frontend UI, and created several models rather than just one.
 
 ## Architecture
